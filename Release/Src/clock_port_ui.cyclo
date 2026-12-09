@@ -1,0 +1,12 @@
+../Src/clock_port_ui.c:237:13:draw_background	2
+../Src/clock_port_ui.c:255:13:draw_top_left_celsius	3
+../Src/clock_port_ui.c:335:13:draw_readouts	10
+../Src/clock_port_ui.c:195:7:get_history_value	6
+../Src/clock_port_ui.c:215:6:record_history_sample	2
+../Src/clock_port_ui.c:367:6:draw_clock_face_full	3
+../Src/clock_port_ui.c:405:6:draw_clock_face_seconds	2
+../Src/clock_port_ui.c:450:6:draw_clock_face_low_power	13
+../Src/clock_port_ui.c:492:6:draw_menu_screen	4
+../Src/clock_port_ui.c:514:6:draw_set_time_screen	3
+../Src/clock_port_ui.c:546:6:draw_chart_screen	60
+../Src/clock_port_ui.c:735:6:handle_ui	69
