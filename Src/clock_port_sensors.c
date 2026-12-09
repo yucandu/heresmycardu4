@@ -315,10 +315,10 @@ bool ds3231_now(uint32_t *epoch_s)
  *  itself after each read. */
 void update_sensors(void)
 {
-  HAL_GPIO_WritePin(GPIOB, PWR_SENSORS_PIN, GPIO_PIN_SET);
-  delay_ms(SENSOR_POWERUP_DELAY_MS);
+  //HAL_GPIO_WritePin(GPIOB, PWR_SENSORS_PIN, GPIO_PIN_SET);
+  /*delay_ms(SENSOR_POWERUP_DELAY_MS);
   if (i2c_init()) {
-    /* Publish the timestamp only if a DS3231 read actually succeeded. */
+    // Publish the timestamp only if a DS3231 read actually succeeded. 
     g_ds3231_valid = false;
     for (uint8_t attempt = 0U; (attempt < DS3231_READ_ATTEMPTS) && !g_ds3231_valid; ++attempt) {
       uint32_t ds_epoch = 0U;
@@ -331,7 +331,7 @@ void update_sensors(void)
     }
     i2c_deinit();
   }
-  HAL_GPIO_WritePin(GPIOB, PWR_SENSORS_PIN, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, PWR_SENSORS_PIN, GPIO_PIN_RESET);*/
 
   i2c3_begin();
   float temperature_c = 0.0f;

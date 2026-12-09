@@ -45,6 +45,7 @@
 /* USER CODE BEGIN PD */
 #define AVG_CURRENT 427
 #define TRUE_CURRENT 166.5f
+#define UI_STOP2_POLL_TICKS 8U   /* RTC ticks of 1/256 s, about 31 ms */
 /* Keep the internal RTC free-running during crystal characterization. */
 #define crystaldebug
 /* Longest single Stop2 sleep in low-power mode. 60 = sleep straight to the
@@ -104,7 +105,17 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* SysTick is stopped in Stop 2, so add the slept time to the HAL tick. */
+static void credit_stop2_time(uint32_t rtc_ticks)
+{
+  static uint32_t remainder = 0U;          /* in 1/256 ms */
+  uint32_t scaled = rtc_ticks * 1000U + remainder;
+  remainder = scaled % 256U;
 
+  __disable_irq();
+  uwTick += scaled / 256U;
+  __enable_irq();
+}
 /* USER CODE END 0 */
 
 /**
@@ -348,16 +359,12 @@ int main(void)
         enter_stop2_sleep();
         wake_pins();
       } else {
-        /* Menu/chart/set-time: wait ~20 ms in plain Sleep, not Stop 2.
-           Stop 2 suspends SysTick, and the button auto-repeat and the 60 s
-           menu timeout both run on HAL_GetTick(). Other interrupts (EXTI,
-           DMA) wake the WFI early; the loop just goes back to sleep until
-           the 20 ms is up. */
-        uint32_t wait_start = millis_now();
-        CLEAR_BIT(SCB->SCR, SCB_SCR_SLEEPDEEP_Msk);
-        while ((millis_now() - wait_start) < 20U) {
-          __WFI();
-        }
+        /* Menu/chart/set-time: Stop 2 between button polls. */
+        uint32_t mark = rtc_subsec_ticks();
+        sleep_pins();
+        (void)sleep_stop2_until(mark, UI_STOP2_POLL_TICKS, false);
+        wake_pins();
+        credit_stop2_time(rtc_ticks_elapsed(&mark));
       }
 
     /* USER CODE END WHILE */

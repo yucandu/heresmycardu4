@@ -10,4 +10,4 @@
 ../Src/clock_port_sensors.c:208:6:ds3231_set_epoch	64	static
 ../Src/clock_port_sensors.c:270:6:ds3231_begin	48	static
 ../Src/clock_port_sensors.c:282:6:ds3231_now	64	static
-../Src/clock_port_sensors.c:316:6:update_sensors	32	static
+../Src/clock_port_sensors.c:316:6:update_sensors	24	static

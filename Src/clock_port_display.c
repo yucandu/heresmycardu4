@@ -475,7 +475,11 @@ void st7305_refresh_blocks(uint8_t caset_first, uint8_t caset_last,
       dst += row_bytes;
     }
 
-    st7305_set_window(caset_first, caset_last, (uint8_t)raset, (uint8_t)(raset + rows - 1U));
+    /* MADCTL MX mirrors the column window: address blocks c0..c1 as
+       (10-c1)..(10-c0). The data copied from g_framebuffer is unchanged. */
+    st7305_set_window((uint8_t)(PANEL_CASET_BLOCKS - 1U - caset_last),
+                      (uint8_t)(PANEL_CASET_BLOCKS - 1U - caset_first),
+                      (uint8_t)raset, (uint8_t)(raset + rows - 1U));
         st7305_write_data_dma(game_stage, (uint16_t)(rows * row_bytes));
     raset = (uint16_t)(raset + rows);
   }
