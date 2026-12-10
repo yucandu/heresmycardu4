@@ -69,9 +69,15 @@ void SystemClock_Config(void);
 #define BTN_HARDRIGHT_GPIO_Port GPIOA
 #define PWR_DS3231_Pin GPIO_PIN_0
 #define PWR_DS3231_GPIO_Port GPIOB
+#define BTN_A_Pin GPIO_PIN_12
+#define BTN_A_GPIO_Port GPIOB
 #define BTN_PUSH_Pin GPIO_PIN_8
 #define BTN_PUSH_GPIO_Port GPIOA
 #define BTN_PUSH_EXTI_IRQn EXTI8_IRQn
+#define BTN_SLIGHTRIGHT_Pin GPIO_PIN_9
+#define BTN_SLIGHTRIGHT_GPIO_Port GPIOA
+#define BTN_SLIGHTLEFT_Pin GPIO_PIN_3
+#define BTN_SLIGHTLEFT_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

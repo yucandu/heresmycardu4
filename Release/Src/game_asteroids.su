@@ -1,0 +1,6 @@
+../Src/game_asteroids.c:117:13:spark_burst	40	static
+../Src/game_asteroids.c:66:13:rock_make	24	static
+../Src/game_asteroids.c:83:13:spawn_wave	40	static
+../Src/game_asteroids.c:176:13:draw_scene	144	static
+../Src/game_asteroids.c:279:13:asteroids_start	16	static
+../Src/game_asteroids.c:427:13:asteroids_frame	120	static

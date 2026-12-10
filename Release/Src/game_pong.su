@@ -1,0 +1,4 @@
+../Src/game_pong.c:156:13:paddle_bounce	8	static
+../Src/game_pong.c:51:13:draw_scene	40	static
+../Src/game_pong.c:105:13:pong_start	32	static
+../Src/game_pong.c:231:13:pong_frame	80	static

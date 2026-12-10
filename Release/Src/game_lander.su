@@ -1,0 +1,5 @@
+../Src/game_lander.c:159:13:draw_hud	48	static
+../Src/game_lander.c:178:13:lander_new_level	88	static
+../Src/game_lander.c:126:13:draw_lander	80	static
+../Src/game_lander.c:198:13:lander_start	8	static
+../Src/game_lander.c:308:13:lander_frame	56	static

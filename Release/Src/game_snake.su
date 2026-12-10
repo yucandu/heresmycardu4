@@ -1,0 +1,3 @@
+../Src/game_snake.c:99:13:draw_scene	80	static
+../Src/game_snake.c:128:13:snake_start	24	static
+../Src/game_snake.c:218:13:snake_frame	72	static

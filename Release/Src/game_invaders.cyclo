@@ -1,0 +1,4 @@
+../Src/game_invaders.c:107:13:new_wave	2
+../Src/game_invaders.c:129:13:draw_scene	18
+../Src/game_invaders.c:171:13:inv_start	1
+../Src/game_invaders.c:362:13:inv_frame	164

@@ -1,0 +1,6 @@
+../Src/game_qix.c:83:13:is_edge	4	static
+../Src/game_qix.c:193:13:qix_reset_entities	32	static
+../Src/game_qix.c:130:13:draw_dynamic	88	static
+../Src/game_qix.c:97:13:redraw_background	56	static
+../Src/game_qix.c:231:13:qix_start	16	static
+../Src/game_qix.c:474:13:qix_frame	120	static

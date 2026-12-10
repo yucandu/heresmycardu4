@@ -1,0 +1,6 @@
+../Src/game_asteroids.c:117:13:spark_burst	5
+../Src/game_asteroids.c:66:13:rock_make	2
+../Src/game_asteroids.c:83:13:spawn_wave	6
+../Src/game_asteroids.c:176:13:draw_scene	57
+../Src/game_asteroids.c:279:13:asteroids_start	3
+../Src/game_asteroids.c:427:13:asteroids_frame	62

@@ -1,0 +1,6 @@
+../Src/game_qix.c:83:13:is_edge	18
+../Src/game_qix.c:193:13:qix_reset_entities	5
+../Src/game_qix.c:130:13:draw_dynamic	10
+../Src/game_qix.c:97:13:redraw_background	36
+../Src/game_qix.c:231:13:qix_start	2
+../Src/game_qix.c:474:13:qix_frame	113

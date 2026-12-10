@@ -1,0 +1,8 @@
+../Src/game_dino.c:534:13:round_reset	28	static
+../Src/game_dino.c:599:13:blit_canvas_2x	112	static
+../Src/game_dino.c:431:13:cactus_step	8	static
+../Src/game_dino.c:204:13:collide.constprop.isra	64	static
+../Src/game_dino.c:162:13:canvas_render.isra	72	static
+../Src/game_dino.c:662:13:dino_start	56	static
+../Src/game_dino.c:628:13:render_game	48	static
+../Src/game_dino.c:688:13:dino_frame	64	static

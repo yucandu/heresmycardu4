@@ -95,6 +95,7 @@ _Static_assert(FIELD_H == PANEL_NATIVE_H, "playfield height must match the panel
 #define PADDLE_H                4
 #define PADDLE_SPEED_MIN        3                /* px per frame             */
 #define PADDLE_SPEED_MAX        7
+#define PADDLE_SPEED_SLOW       1                /* slight switch only       */
 #define PADDLE_COAST_FRAMES     2                /* keep gliding after a tap */
 
 #define BALL_SIZE               5
@@ -123,9 +124,12 @@ typedef enum {
 } game_state_t;
 
 typedef struct {
-  bool left;
+  bool left;          /* hard OR slight switch of the direction */
   bool right;
-  bool button;
+  bool slow_left;     /* only the slight switch: nudge the paddle slowly */
+  bool slow_right;
+  bool button;        /* centre push button (PA8) */
+  bool btn_a;         /* extra button (PB12): works while the wheel is held */
 } game_inputs_t;
 
 /* A rectangle in panel blocks (see st7305_refresh_blocks()). */
@@ -151,6 +155,7 @@ static int s_paddle_x;
 static int s_paddle_w;
 static int s_paddle_dir;
 static int s_paddle_hold;
+static bool s_paddle_slow;             /* last direction came from the slight switch only */
 static int s_paddle_coast;
 static int s_paddle_drawn_x;
 static int s_paddle_drawn_w;
@@ -935,6 +940,7 @@ static void paddle_update(const game_inputs_t *in)
   }
 
   if (dir != 0) {
+    s_paddle_slow = (dir > 0) ? in->slow_right : in->slow_left;
     if (dir == s_paddle_dir) {
       if (s_paddle_hold < 100) {
         ++s_paddle_hold;
@@ -956,6 +962,9 @@ static void paddle_update(const game_inputs_t *in)
 
   if (dir != 0) {
     int speed = iclamp(PADDLE_SPEED_MIN + (s_paddle_hold / 2), PADDLE_SPEED_MIN, PADDLE_SPEED_MAX);
+    if (s_paddle_slow) {
+      speed = PADDLE_SPEED_SLOW;              /* slight switch: fine positioning */
+    }
     speed = imax((int)((float)speed * GAME_SPEED_SCALE + 0.5f), 1);
     s_paddle_x = iclamp(s_paddle_x + (dir * speed), 0, FIELD_W - s_paddle_w);
   }
@@ -974,7 +983,7 @@ static void serve_step(const game_inputs_t *in, bool click)
   paddle_update(in);
   ball_attach_to_paddle();
 
-  if (click) {
+  if (click || in->btn_a) {
     serve_banner_erase();
     ball_launch();
     s_state = GS_PLAY;
@@ -1030,15 +1039,26 @@ static void over_step(bool click)
 static game_inputs_t read_inputs(void)
 {
   game_inputs_t in;
-  bool wheel_a = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_3) == GPIO_PIN_RESET);   /* "left" in handle_ui() */
-  bool wheel_b = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_6) == GPIO_PIN_RESET);   /* "right" in handle_ui() */
+  bool hard_a = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_3) == GPIO_PIN_RESET);    /* "left" in handle_ui() */
+  bool hard_b = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_6) == GPIO_PIN_RESET);    /* "right" in handle_ui() */
+  bool soft_a = (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_3) == GPIO_PIN_RESET);    /* slight left  */
+  bool soft_b = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_9) == GPIO_PIN_RESET);    /* slight right */
+  bool wheel_a = hard_a || soft_a;
+  bool wheel_b = hard_b || soft_b;
+  bool slow_a = soft_a && !hard_a;
+  bool slow_b = soft_b && !hard_b;
 #if GAME_WHEEL_REVERSE
   in.left = wheel_b;
   in.right = wheel_a;
+  in.slow_left = slow_b;
+  in.slow_right = slow_a;
 #else
   in.left = wheel_a;
   in.right = wheel_b;
+  in.slow_left = slow_a;
+  in.slow_right = slow_b;
 #endif
+  in.btn_a = (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12) == GPIO_PIN_RESET);
   in.button = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_8) == GPIO_PIN_RESET);
   return in;
 }
@@ -1107,7 +1127,7 @@ game_exit_t game_run(void)
     game_inputs_t in = read_inputs();
     bool click = false;
 
-    if (in.left || in.right || in.button) {
+    if (in.left || in.right || in.button || in.btn_a) {
       last_activity_ticks = now_ticks;
     }
 

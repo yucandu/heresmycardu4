@@ -1,0 +1,4 @@
+../Src/game_hopper.c:64:13:plat_make	32	static
+../Src/game_hopper.c:149:13:draw_scene	56	static
+../Src/game_hopper.c:90:13:hopper_start	24	static
+../Src/game_hopper.c:267:13:hopper_frame	96	static

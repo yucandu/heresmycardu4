@@ -1,0 +1,5 @@
+../Src/game_copter.c:52:13:cave_next	4
+../Src/game_copter.c:67:13:draw_column	1
+../Src/game_copter.c:147:13:draw_scene	17
+../Src/game_copter.c:209:13:copter_start	3
+../Src/game_copter.c:276:13:copter_frame	73

@@ -210,7 +210,9 @@ typedef enum {
   GAME_EXIT_MENU = 0,
   GAME_EXIT_IDLE
 } game_exit_t;
-game_exit_t game_run(void);
+game_exit_t game_run(void);          /* Breakout */
+/* Games menu (clock_port_games.c): lists every enabled game, runs the chosen one. */
+game_exit_t games_run(void);
 
 /* Panel: full re-init into High Power Mode at a game frame rate (see
    ST7305_GAME_HZ in clock_port_display.c), and windowed refresh. The window is

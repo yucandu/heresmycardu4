@@ -106,7 +106,7 @@ static uint16_t right_aligned_x(uint16_t right, uint16_t w)
 
 static const char *menu_items[NUM_MENU_ITEMS] = {
   "Temperature", "Rel Humidity", "Abs Humidity", "VDDA",
-  "Low Power", "Seconds", "Breakout", "Set Time", "Reset Data", "Reset System"
+  "Low Power", "Seconds", "Games", "Set Time", "Reset Data", "Reset System"
 };
 
 /* Outline-only circle (u8g2.drawCircle() equivalent), used for the chart
@@ -905,7 +905,7 @@ void handle_ui(void)
                before returning, so the main loop only has to redraw. SysTick
                stops in the game's Stop 2 sleeps, so the inactivity timer is
                restarted from here. */
-            if (game_run() == GAME_EXIT_IDLE) {
+            if (games_run() == GAME_EXIT_IDLE) {
               return_to_main_screen();
             } else {
               g_app_state = STATE_MENU;

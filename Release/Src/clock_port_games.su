@@ -1,0 +1,4 @@
+../Src/clock_port_games.c:106:13:list_draw	48	static
+../Src/clock_port_games.c:156:13:list_frame	16	static
+../Src/clock_port_games.c:145:13:list_start	4	static
+../Src/clock_port_games.c:191:13:games_run	24	static

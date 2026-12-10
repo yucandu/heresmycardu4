@@ -1,0 +1,5 @@
+../Src/game_tetris.c:114:13:spawn	32	static
+../Src/game_tetris.c:71:13:fits	28	static
+../Src/game_tetris.c:194:13:draw_scene	128	static
+../Src/game_tetris.c:331:13:tetris_start	24	static
+../Src/game_tetris.c:348:13:tetris_frame	80	static
