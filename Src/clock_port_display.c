@@ -161,7 +161,10 @@ void st7305_write_data_buffer(const uint8_t *data, uint16_t len)
   HAL_GPIO_WritePin(GPIOA, LCD_CS_PIN, GPIO_PIN_SET);
 }
 
-/* Hardware reset - ST7305::initPanel(): high 20 ms, low 20 ms, high 10 ms. */
+/* Hardware reset - ST7305::initPanel(): high 20 ms, low 20 ms, high 10 ms.
+   Datasheet p.102: if reset hits while the panel is in Sleep Out (always the
+   case when switching modes), Sleep Out must not be sent for 120 ms after
+   RSTB is released. */
 void st7305_reset(void)
 {
   HAL_GPIO_WritePin(GPIOA, LCD_RST_PIN, GPIO_PIN_SET);
@@ -169,7 +172,7 @@ void st7305_reset(void)
   HAL_GPIO_WritePin(GPIOA, LCD_RST_PIN, GPIO_PIN_RESET);
   delay_ms(20U);
   HAL_GPIO_WritePin(GPIOA, LCD_RST_PIN, GPIO_PIN_SET);
-  delay_ms(10U);
+  delay_ms(120U);   /* was 10 ms */
 }
 
 /* Sets the column/row address window in the ST7305's native block units -
